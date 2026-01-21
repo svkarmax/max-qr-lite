@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAX-QR Lite</title>
+
+<!-- QR Library -->
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    color: #4c51bf;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea, #5a67d8);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.qr-box {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>MAX-QR Lite</h1>
+    <div class="tagline">Instant QR — No Server Needed</div>
+
+    <input type="text" id="text" placeholder="Enter URL or text">
+
+    <button onclick="generateQR()">Generate QR</button>
+	<button onclick="downloadPNG()">Download PNG</button>
+	<button onclick="downloadSVG()">Download SVG</button>
+
+
+    <div class="qr-box" id="qrBox"></div>
+
+    <footer>⚡ Powered by JavaScript</footer>
+</div>
+
+<script>
+let qr;
+
+function generateQR() {
+    const value = document.getElementById("text").value;
+    const box = document.getElementById("qrBox");
+
+    if (!value) {
+        alert("Please enter text or URL");
+        return;
+    }
+
+    box.innerHTML = "";
+
+    qr = new QRCodeStyling({
+        width: 220,
+        height: 220,
+        data: value,
+        dotsOptions: {
+            color: "#4c51bf",
+            type: "rounded"
+        },
+        backgroundOptions: {
+            color: "#ffffff"
+        },
+        cornersSquareOptions: {
+            type: "extra-rounded"
+        }
+    });
+
+    qr.append(box);
+}
+
+function downloadPNG() {
+    if (!qr) {
+        alert("Generate QR first");
+        return;
+    }
+    qr.download({ name: "max-qr", extension: "png" });
+}
+
+function downloadSVG() {
+    if (!qr) {
+        alert("Generate QR first");
+        return;
+    }
+    qr.download({ name: "max-qr", extension: "svg" });
+}
+</script>
+
+
+</body>
+</html>
